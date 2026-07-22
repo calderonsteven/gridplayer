@@ -293,7 +293,8 @@
 
     video.addEventListener('error', () => {
       spinner.classList.remove('visible');
-      if (video.src && video.classList.contains('visible')) {
+      const err = video.error;
+      if (err && err.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED && video.src && video.classList.contains('visible')) {
         errorMsg.classList.add('visible');
       }
     });
