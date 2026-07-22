@@ -1,0 +1,365 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #000000;
+  --surface: #111111;
+  --surface-hover: #1a1a1a;
+  --text: #ffffff;
+  --text-dim: #888888;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --danger: #ef4444;
+  --controls-height: 52px;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Setup Modal */
+#setup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+#setup-modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  text-align: center;
+  padding: 48px;
+}
+
+.modal-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.modal-content p {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+
+.modal-input {
+  margin-bottom: 28px;
+}
+
+.modal-input input {
+  width: 100px;
+  padding: 12px 16px;
+  font-size: 1.5rem;
+  text-align: center;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+  -moz-appearance: textfield;
+}
+
+.modal-input input::-webkit-outer-spin-button,
+.modal-input input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.modal-input input:focus {
+  border-color: var(--accent);
+}
+
+#start-btn {
+  padding: 12px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#start-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Grid */
+#grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--controls-height);
+  display: grid;
+  gap: 2px;
+  background: #000;
+}
+
+#grid.hidden {
+  display: none;
+}
+
+/* Empty State */
+#empty-state {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--controls-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+#empty-state.hidden {
+  display: none;
+}
+
+#empty-state p {
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+#empty-add-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px dashed #333;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#empty-add-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* Player Cell */
+.player-cell {
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.player-cell .file-input-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.player-cell .file-input-wrapper input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.player-cell .file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-dim);
+  pointer-events: none;
+}
+
+.player-cell .file-label .icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px dashed #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: #555;
+  transition: all 0.2s;
+}
+
+.player-cell .file-input-wrapper:hover .file-label .icon {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.player-cell .file-label span {
+  font-size: 0.8rem;
+  transition: color 0.2s;
+}
+
+.player-cell .file-input-wrapper:hover .file-label span {
+  color: var(--accent);
+}
+
+.player-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: none;
+}
+
+.player-cell video.visible {
+  display: block;
+}
+
+.player-cell .delete-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+}
+
+.player-cell:hover .delete-btn {
+  opacity: 1;
+}
+
+.player-cell .delete-btn:hover {
+  background: var(--danger);
+  color: var(--text);
+}
+
+/* Controls Bar */
+#controls {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--controls-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  border-top: 1px solid #1a1a1a;
+  padding: 0 12px;
+  z-index: 100;
+}
+
+#controls button {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+#controls button:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: #444;
+}
+
+#controls button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+#controls button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#controls button.active:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+#add-btn {
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+}
+
+#add-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+
+/* Offline Toast */
+#offline-toast {
+  position: fixed;
+  bottom: calc(var(--controls-height) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #222;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  z-index: 200;
+  white-space: nowrap;
+}
+
+#offline-toast.hidden {
+  display: none;
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  #controls {
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  #controls button {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .modal-content {
+    padding: 32px 24px;
+  }
+
+  .modal-content h1 {
+    font-size: 1.5rem;
+  }
+}

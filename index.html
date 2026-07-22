@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Play multiple videos simultaneously in a grid">
+  <title>GridPlayer</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="setup-modal">
+    <div class="modal-content">
+      <h1>GridPlayer</h1>
+      <p>How many players?</p>
+      <div class="modal-input">
+        <input type="number" id="player-count" min="1" max="6" value="1">
+      </div>
+      <button id="start-btn">Start</button>
+    </div>
+  </div>
+
+  <div id="grid"></div>
+
+  <div id="empty-state">
+    <button id="empty-add-btn">+</button>
+    <p>Add a player</p>
+  </div>
+
+  <footer id="controls">
+    <button id="play-all-btn" disabled>Play All</button>
+    <button id="mute-all-btn" disabled>Mute All</button>
+    <button id="add-btn">+ Add</button>
+  </footer>
+
+  <div id="offline-toast" class="hidden">Videos must be re-selected after app reinstall</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
