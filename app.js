@@ -254,7 +254,7 @@
 
     const errorMsg = document.createElement('div');
     errorMsg.className = 'error-msg';
-    errorMsg.innerHTML = '<div class="error-icon">⚠</div><span>Unsupported format</span>';
+    errorMsg.innerHTML = '<div class="error-icon">⚠</div><span class="error-text"></span>';
 
     cell.appendChild(fileWrapper);
     cell.appendChild(video);
@@ -294,7 +294,17 @@
     video.addEventListener('error', () => {
       spinner.classList.remove('visible');
       const err = video.error;
-      if (err && err.code === MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED && video.src && video.classList.contains('visible')) {
+      if (err && video.src && video.classList.contains('visible')) {
+        const errorText = errorMsg.querySelector('.error-text');
+        const reasons = {
+          [MediaError.MEDIA_ERR_ABORTED]: 'Load aborted',
+          [MediaError.MEDIA_ERR_NETWORK]: 'Network error',
+          [MediaError.MEDIA_ERR_DECODE]: 'Decode error',
+          [MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED]: 'Format not supported',
+        };
+        const reason = reasons[err.code] || 'Unknown error';
+        const detail = err.message ? ` (${err.message})` : '';
+        errorText.textContent = `${reason}${detail}`;
         errorMsg.classList.add('visible');
       }
     });
