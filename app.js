@@ -359,10 +359,11 @@
     dbPut({ id, name: file.name, type: file.type, lastModified: file.lastModified, blob: file });
   }
 
-  function addPlayer(fileEntry) {
+  function addPlayer(fileEntry, restoreId) {
     if (players.length >= MAX_PLAYERS) return;
 
-    const id = nextId++;
+    const id = restoreId != null ? restoreId : nextId++;
+    if (id >= nextId) nextId = id + 1;
     const cell = createPlayerCell(id);
     grid.appendChild(cell);
 
@@ -527,9 +528,9 @@
 
     if (saved.length > 0) {
       setupModal.classList.add('hidden');
+      saved.sort((a, b) => a.id - b.id);
       for (const entry of saved) {
-        if (entry.id >= nextId) nextId = entry.id + 1;
-        const player = addPlayer();
+        const player = addPlayer(null, entry.id);
         loadVideo(player.id, new File([entry.blob], entry.name, { type: entry.type, lastModified: entry.lastModified }));
       }
       updateGrid();
