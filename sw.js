@@ -1,10 +1,11 @@
-const CACHE_NAME = 'gridplayer-v1';
+const CACHE_NAME = 'gridplayer-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
+  './icons/icon-180.png',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];

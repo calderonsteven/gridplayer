@@ -8,7 +8,7 @@
   <title>GridPlayer</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,10 +33,16 @@
   <footer id="controls">
     <button id="play-all-btn" disabled>Play All</button>
     <button id="mute-all-btn" disabled>Mute All</button>
+    <select id="layout-select" disabled>
+      <option value="auto">Layout: Auto</option>
+    </select>
+    <button id="fit-btn" disabled title="Toggle contain/cover">Cover</button>
+    <button id="clear-btn" disabled title="Remove all players">Clear</button>
+    <span id="player-count-display" class="hidden">0 / 6</span>
     <button id="add-btn">+ Add</button>
   </footer>
 
-  <div id="offline-toast" class="hidden">Videos must be re-selected after app reinstall</div>
+  <div id="offline-toast">Videos must be re-selected after app reinstall</div>
 
   <script src="app.js"></script>
 </body>
